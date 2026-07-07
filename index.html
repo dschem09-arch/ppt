@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Meets the Coordination Sphere — a course module</title>
+<meta name="description" content="A 20-part visual course module on real, published applications of machine learning and AI in coordination chemistry, for undergraduate inorganic chemistry.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="progress"><div id="progress-fill"></div></div>
+
+<nav id="side-nav" aria-label="Slide navigation">
+  <div class="brand" data-viz="octahedron" data-opts='{"color":"#eaeefb","size":34,"animate":true}'></div>
+  <div class="nav-dots"></div>
+  <div class="counter" id="side-counter">01 / 20</div>
+</nav>
+
+<div id="mobile-bar">
+  <button id="m-prev" aria-label="Previous slide">&larr;</button>
+  <div class="m-track"><div class="m-fill"></div></div>
+  <span class="m-count">01 / 20</span>
+  <button id="m-next" aria-label="Next slide">&rarr;</button>
+</div>
+
+<main>
+
+  <!-- 1 — COVER -->
+  <section class="slide cover" id="s1" data-title="Cover" style="--accent:var(--c1); --accent-soft:var(--c1-soft)">
+    <div class="slide-inner">
+      <div class="kicker reveal">Inorganic Chemistry &middot; Coordination Chemistry Module</div>
+      <h1 class="reveal reveal-d1">AI Meets the<br>Coordination Sphere</h1>
+      <p class="sub reveal reveal-d2">Twenty short sections on how machine learning is actually being used, in published, citable work, to predict spin states, design ligands, and screen metal–organic frameworks — built for a lecture or a lab discussion.</p>
+      <div class="meta reveal reveal-d3">
+        <div><b>20 sections</b>self-paced or one lecture</div>
+        <div><b>Real citations</b>every claim sourced</div>
+        <div><b>&larr; &rarr; / scroll</b>to navigate</div>
+      </div>
+    </div>
+    <div class="cover-hero reveal reveal-d2" data-viz="hero" data-opts='{"color":"#9b6bc9"}'></div>
+  </section>
+
+  <!-- 2 — WHY NOW -->
+  <section class="slide" id="s2" data-title="Why AI, why now" style="--accent:var(--c1); --accent-soft:var(--c1-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act I &middot; Foundations <span class="idx">— 02 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Why coordination chemists suddenly need machine learning</h2>
+        <p class="dek reveal reveal-d2">A metal center, an oxidation state, and a handful of ligands sound like a small choice. Multiplied out, they are not.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>Combine roughly 40 commonly used transition metals with their accessible oxidation states, thousands of known ligand fragments catalogued in crystal structure databases, and several possible coordination geometries, and the number of chemically reasonable complexes runs into the <strong>millions</strong> — far more than any group could synthesize or even simulate with DFT one at a time.</p>
+          <p>That is not a rhetorical number: it is the literal framing of a 2020 MIT (Kulik group) paper on searching <em>"a space of millions of transition metal complexes"</em> using neural-network surrogates instead of exhaustive calculation.</p>
+        </div>
+        <div class="source-tag reveal">Janet, Ramesh, Duan &amp; Kulik, <i>ACS Cent. Sci.</i> 2020, 6, 513–524.</div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div class="stat-row">
+            <div class="stat"><div class="num">~40</div><div class="lab">common transition metals</div></div>
+            <div class="stat"><div class="num">10<sup>4</sup>+</div><div class="lab">catalogued ligand fragments</div></div>
+            <div class="stat"><div class="num">10<sup>6</sup>+</div><div class="lab">combinatorial complexes</div></div>
+          </div>
+          <div style="margin-top:26px" data-viz="network" data-opts='{"layers":[3,5,5,1],"color":"#9b6bc9","labels":["metal + ligands","search","search","target property"]}'></div>
+          <div class="cap">Instead of enumerating every complex, ML surrogates rank candidates so DFT and synthesis focus on the few that matter.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 — WHY HARD -->
+  <section class="slide" id="s3" data-title="Why it's hard" style="--accent:var(--c1); --accent-soft:var(--c1-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act I &middot; Foundations <span class="idx">— 03 / 20</span></div>
+        <h2 class="title reveal reveal-d1">The same open shells that make coordination chemistry rich make it hard to compute</h2>
+        <p class="dek reveal reveal-d2">Organic-molecule ML had it comparatively easy. Transition metal complexes fight back.</p>
+        <ul class="check-list reveal reveal-d3">
+          <li><strong>Near-degenerate spin states.</strong> Many d-electron counts allow high-spin and low-spin configurations within a few kcal/mol of each other — exactly the energy scale ML and DFT both struggle to resolve.</li>
+          <li><strong>Functional sensitivity.</strong> Standard B3LYP tends to over-stabilize high-spin states; researchers use reparametrized functionals like B3LYP* (Hartree–Fock exchange lowered from 20% to 15%) specifically to fix spin-splitting energetics.</li>
+          <li><strong>Multireference character</strong> in many open-shell complexes strains single-reference DFT itself — so an ML model is only ever as good as the electronic-structure data it was trained on.</li>
+        </ul>
+        <div class="source-tag reveal">Cho, Laplaza, Vela &amp; Corminboeuf, <i>Digital Discovery</i> 2024, 3, 1638–1647 (EPFL); Nandy et al., <i>Chem. Rev.</i> 2021, 121, 9927–10000.</div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="splitting" data-opts='{"t2gElectrons":4,"egElectrons":2,"deltaLabel":"\u0394o","color":"#9b6bc9"}'></div>
+          <div class="cap">High-spin vs. low-spin d-electron filling — the everyday crystal-field diagram is also the reason ML training data is so hard to generate consistently.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 — REPRESENTATIONS -->
+  <section class="slide" id="s4" data-title="Representations" style="--accent:var(--c1); --accent-soft:var(--c1-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act I &middot; Foundations <span class="idx">— 04 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Before a model can learn, a complex has to become numbers</h2>
+        <p class="dek reveal reveal-d2">This is the translation step most demos skip — and the one that determines whether the chemistry survives.</p>
+        <div class="body-text reveal reveal-d3">
+          <p><strong>Revised autocorrelations (RACs)</strong>, introduced by Janet &amp; Kulik (<i>J. Phys. Chem. A</i> 2017), walk the molecular graph outward from the metal center and encode differences in electronegativity, atomic size, nuclear charge, and connectivity at each shell — turning "an octahedral Fe(II) complex with two bipyridine ligands" into a fixed-length numeric vector a model can ingest.</p>
+          <p>Newer work represents ligands directly as strings or graphs (using <code>xyz2mol</code>, <code>OpenBabel</code>, and <code>RDKit</code>) so generative models can propose entirely new ligands, not just rank existing ones — the approach behind the <strong>tmQMg-L</strong> ligand library used for inverse design (Act III).</p>
+        </div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="network" data-opts='{"layers":[5,6,6,2],"color":"#9b6bc9","labels":["RAC vector","hidden layer","hidden layer","spin state / ΔE"]}'></div>
+          <div class="cap">A typical descriptor→ANN pipeline: graph-based revised autocorrelations feeding a small neural network.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 — DATABASES -->
+  <section class="slide" id="s5" data-title="Databases" style="--accent:var(--c1); --accent-soft:var(--c1-soft)">
+    <div class="slide-inner">
+      <div class="eyebrow reveal"><span class="swatch"></span> Act I &middot; Foundations <span class="idx">— 05 / 20</span></div>
+      <h2 class="title reveal reveal-d1">The datasets everything else in this talk is trained on</h2>
+      <p class="dek reveal reveal-d2">No data, no model — and in coordination chemistry, curated data is the scarce resource.</p>
+      <div class="reveal reveal-d2">
+        <table class="data-table">
+          <thead><tr><th>Resource</th><th>What it holds</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cambridge Structural Database (CSD)</b></td><td>Over a million experimentally determined crystal structures, curated by the CCDC</td><td>Ground-truth geometries; the source most TMC and MOF datasets are built from</td></tr>
+            <tr><td><b>CoRE-MOF</b></td><td>"Computation-ready" experimental MOF structures cleaned from the CSD (Chung et al., 2014 / 2019)</td><td>High-throughput gas-storage &amp; separation screening (Act IV)</td></tr>
+            <tr><td><b>tmQM / tmQMg-L</b></td><td>DFT-optimized transition metal complexes and an associated ligand library</td><td>Training RAC/graph models; generative ligand design (Act III)</td></tr>
+            <tr><td><b>SCO-95</b></td><td>95 curated Fe(II) spin-crossover complexes with experimental transition temperatures</td><td>Spin-crossover T<sub>1/2</sub> prediction (Act II)</td></tr>
+            <tr><td><b>Materials Project</b></td><td>DFT-computed properties for a large library of inorganic crystals (Jain et al., 2013)</td><td>General inorganic materials informatics</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tag-row reveal reveal-d3">
+        <span class="tag">molSimplify</span><span class="tag">RDKit</span><span class="tag">OpenBabel</span><span class="tag">ORCA</span><span class="tag">Gaussian</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 — SPIN STATE PREDICTION -->
+  <section class="slide" id="s6" data-title="Predicting spin state" style="--accent:var(--c2); --accent-soft:var(--c2-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act II &middot; Prediction <span class="idx">— 06 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Case study: predicting whether a complex is high-spin or low-spin</h2>
+        <p class="dek reveal reveal-d2">The single most consequential yes/no question in transition metal chemistry — and a natural first ML target.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>A 2018 Kulik-group model trained an artificial neural network on <strong>2,690 DFT-optimized complexes</strong> to predict the high-spin/low-spin adiabatic splitting, ΔE<sub>H–L</sub>, reaching a root-mean-square error of about <strong>3 kcal/mol</strong> using just 25 metal-proximal descriptors (MCDL-25) — small enough to distinguish real chemical systems.</p>
+          <p>More recently, a 2024 EPFL workflow (Cho, Laplaza, Vela &amp; Corminboeuf) automated the whole comparison: optimize every plausible spin multiplicity (singlet/triplet/quintet, or doublet/quartet/sextet) at B3LYP*-D3(BJ), then let the lowest-energy state define the ground state a classifier is trained on.</p>
+        </div>
+        <div class="source-tag reveal">Janet, Chan &amp; Kulik, <i>J. Phys. Chem. Lett.</i> 2018, 9, 1064; Cho et al., <i>Digital Discovery</i> 2024, 3, 1638–1647.</div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="bars" data-opts='{"data":[{"label":"ANN, MCDL-25 (2018)","value":3,"max":10,"unit":" kcal/mol RMSE","color":"#3f6fe0"},{"label":"Typical DFT functional spread","value":8,"max":10,"unit":" kcal/mol","color":"#5c6a8c"}]}'></div>
+          <div class="cap">The ANN's error is smaller than the disagreement you'd typically see just from switching DFT functionals on the same complex.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 — SPIN CROSSOVER -->
+  <section class="slide" id="s7" data-title="Spin-crossover T1/2" style="--accent:var(--c2); --accent-soft:var(--c2-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act II &middot; Prediction <span class="idx">— 07 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Case study: predicting the spin-crossover transition temperature</h2>
+        <p class="dek reveal reveal-d2">A harder, more honest example — including where the models still fall short.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>Spin-crossover (SCO) complexes flip between spin states in response to temperature, pressure, or light — of real interest for molecular electronics and switches. The design problem is picking ligands that place the transition temperature, T<sub>1/2</sub>, near room temperature, which depends on a delicate entropy/enthalpy balance that is hard to predict <em>a priori</em>.</p>
+          <p>Using the curated <strong>SCO-95</strong> dataset, a 2024 MIT study (Kilic, Terrones, Duan &amp; Kulik) trained random-forest and neural-network models on graph-based RACs, using feature selection (RF-ranked recursive feature addition) to find transferable descriptors. Their honestly-reported result: the best models reach only <strong>moderate correlation</strong> with experimental T<sub>1/2</sub> — a useful reminder that not every property in coordination chemistry is "solved" by ML yet.</p>
+        </div>
+        <div class="source-tag reveal"><a href="https://pubs.acs.org/doi/abs/10.1021/acs.jpca.3c07104" target="_blank" rel="noopener">Kilic, Terrones, Duan &amp; Kulik, <i>J. Phys. Chem. A</i> 2024, 128, 204–216</a></div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="splitting" data-opts='{"t2gElectrons":6,"egElectrons":0,"deltaLabel":"T\u2081\u2082","color":"#3f6fe0"}'></div>
+          <div class="cap">Low-spin Fe(II) (t2g6) below T1/2, high-spin above — the ML target is the crossover temperature itself, not just which state is lower in energy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 — MOLSIMPLIFY -->
+  <section class="slide" id="s8" data-title="molSimplify" style="--accent:var(--c2); --accent-soft:var(--c2-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act II &middot; Prediction <span class="idx">— 08 / 20</span></div>
+        <h2 class="title reveal reveal-d1">molSimplify: the open-source toolkit doing much of this work</h2>
+        <p class="dek reveal reveal-d2">Free, citable, and something your students can install this afternoon.</p>
+        <div class="body-text reveal reveal-d3">
+          <p><strong>molSimplify</strong> (Kulik group, MIT, <code>github.com/hjkgrp/molSimplify</code>) is a Python toolkit that builds 3D transition metal complex structures from a chosen metal and a set of mono- or multidentate ligands, and can functionalize existing scaffolds like porphyrins.</p>
+          <p>It ships trained ANN models that predict metal–ligand bond lengths, spin-splitting energy, and frontier orbital energies <em>before</em> any DFT is run — giving better starting geometries and flagging which candidates are worth optimizing at all. The 2.0 release added graph-based uniqueness checks and support for higher-denticity ligands.</p>
+        </div>
+        <div class="tag-row reveal">
+          <span class="tag">pip install molSimplify</span><span class="tag">molsimplify.mit.edu (browser demo)</span><span class="tag">MIT license</span>
+        </div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="pipeline" data-opts='{"color":"#3f6fe0","steps":["Pick metal + ligands","molSimplify builds 3D structure","ANN predicts bond lengths & spin state","DFT optimizes top candidates"]}'></div>
+          <div class="cap">The molSimplify "automatic design" (mAD) workflow — ML tightens the guess before the expensive step.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 — FRONTIER ORBITALS -->
+  <section class="slide" id="s9" data-title="HOMO / LUMO prediction" style="--accent:var(--c2); --accent-soft:var(--c2-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act II &middot; Prediction <span class="idx">— 09 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Predicting frontier orbital energies, not just energy differences</h2>
+        <p class="dek reveal reveal-d2">HOMO level and HOMO–LUMO gap are direct handles on redox behavior and reactivity.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>Using the same RAC descriptors, the Kulik group compared three model families — LASSO regression, kernel ridge regression, and an artificial neural network — for predicting the HOMO level and HOMO–LUMO gap of open-shell transition metal complexes.</p>
+          <p>The best-performing ANN models reached mean absolute errors of about <strong>0.15 eV</strong> on the HOMO level and <strong>0.25 eV</strong> on the HOMO–LUMO gap — accurate enough to rank candidate catalysts or chromophores by redox accessibility before running a single DFT single point.</p>
+        </div>
+        <div class="source-tag reveal">Kulik group (Janet et al.), "Strategies and Software for Machine Learning Accelerated Discovery in Transition Metal Chemistry," ChemRxiv / <i>J. Phys. Chem.</i></div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="bars" data-opts='{"data":[{"label":"ANN — HOMO level","value":0.15,"max":0.5,"unit":" eV MAE","color":"#3f6fe0"},{"label":"ANN — HOMO–LUMO gap","value":0.25,"max":0.5,"unit":" eV MAE","color":"#6b8bea"}]}'></div>
+          <div class="cap">Lower is better: both errors sit well within the range chemists use to compare candidate complexes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — EFFICIENT GLOBAL OPTIMIZATION -->
+  <section class="slide" id="s10" data-title="Searching millions of complexes" style="--accent:var(--c3); --accent-soft:var(--c3-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act III &middot; Generative design <span class="idx">— 10 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Searching a design space too large to brute-force</h2>
+        <p class="dek reveal reveal-d2">You don't need to calculate every complex — you need to know which ones are worth calculating.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>A 2020 <i>ACS Central Science</i> paper from the Kulik group combined a genetic-algorithm-style search with neural-network surrogate models (and uncertainty estimates from model ensembles) to explore <strong>multiobjective design</strong> — for example, complexes that satisfy both a target spin state <em>and</em> a target orbital energy simultaneously.</p>
+          <p>The surrogate model decides which candidates are promising enough to send to DFT, so accurate multiobjective optimization becomes tractable across a combinatorial ligand space that would be impossible to screen exhaustively.</p>
+        </div>
+        <div class="source-tag reveal">Janet, Ramesh, Duan &amp; Kulik, <i>ACS Cent. Sci.</i> 2020, 6, 513–524.</div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="network" data-opts='{"layers":[4,6,4,2],"color":"#3fa66b","labels":["ligand space","surrogate model","uncertainty filter","multiobjective hits"]}'></div>
+          <div class="cap">Efficient global optimization: the surrogate narrows millions of candidates to a shortlist DFT can actually afford.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 — GENERATIVE LIGAND DESIGN -->
+  <section class="slide" id="s11" data-title="Generative ligand design" style="--accent:var(--c3); --accent-soft:var(--c3-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act III &middot; Generative design <span class="idx">— 11 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Generating brand-new ligands, not just ranking known ones</h2>
+        <p class="dek reveal reveal-d2">This is inverse design: start from a target property and let a model propose the structure.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>A 2025 <i>JACS Au</i> paper trained a deep generative model on the <strong>tmQMg-L</strong> ligand library (built from real CSD-derived transition metal complexes) to propose novel ligands, represented as strings via <code>xyz2mol</code>, <code>OpenBabel</code>, and <code>RDKit</code>.</p>
+          <p>Generated ligands were assembled into homoleptic complexes with molSimplify, geometry-optimized in ORCA at PBE-D4/def2-SVP, then refined with PBE0-D4/def2-TZVP single points — with computed logP and a steric (BkM) parameter used as design targets, and isolation forests to remove unrealistic outliers before anything reached DFT.</p>
+        </div>
+        <div class="source-tag reveal"><a href="https://pubs.acs.org/doi/10.1021/jacsau.5c00242" target="_blank" rel="noopener">"A Deep Generative Model for the Inverse Design of Transition Metal Ligands and Complexes," JACS Au 2025</a></div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="pipeline" data-opts='{"color":"#3fa66b","steps":["Generative model proposes ligand string","RDKit / OpenBabel build 3D ligand","molSimplify assembles complex","ORCA DFT validates & filters"]}'></div>
+          <div class="cap">Inverse design flips the usual workflow: property target in, candidate structure out.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 — CATALYSIS -->
+  <section class="slide" id="s12" data-title="AI in homogeneous catalysis" style="--accent:var(--c3); --accent-soft:var(--c3-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act III &middot; Generative design <span class="idx">— 12 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Predicting reaction barriers, not just ground-state properties</h2>
+        <p class="dek reveal reveal-d2">Catalysis lives in transition states — a harder, less-explored target for ML.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>A 2025 <i>ACS Catalysis</i> review surveys models trained to predict <strong>oxidative addition barriers</strong>, a key elementary step in many catalytic cycles (including cross-coupling chemistry). Neural networks built on molSimplify autocorrelation vectors, with hyperparameters tuned by Bayesian optimization, were compared against Gaussian process (GP) models mixing autocorrelation features with Morgan fingerprints — the GPs gave the best accuracy and worked even on small datasets.</p>
+          <p>A telling detail: neural networks were also used to <em>predict transition-state geometry parameters</em> for cases where DFT transition-state searches had failed to converge — ML filling gaps in the training data itself, not just learning from it.</p>
+        </div>
+        <div class="source-tag reveal"><a href="https://pubs.acs.org/doi/10.1021/acscatal.5c01202" target="_blank" rel="noopener">"AI Approaches to Homogeneous Catalysis with Transition Metal Complexes," ACS Catal. 2025</a></div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="bars" data-opts='{"data":[{"label":"NN + autocorrelation vectors","value":6,"max":10,"unit":" — good, data-hungry","color":"#3fa66b"},{"label":"GP + Morgan fingerprints","value":9,"max":10,"unit":" — best, small-data friendly","color":"#6bc98f"}]}'></div>
+          <div class="cap">Qualitative comparison as reported: Gaussian processes generalized better from limited barrier data than the neural network alone.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 — MOFs -->
+  <section class="slide" id="s13" data-title="MOF screening" style="--accent:var(--c4); --accent-soft:var(--c4-soft)">
+    <div class="slide-inner">
+      <div class="eyebrow reveal"><span class="swatch"></span> Act IV &middot; Materials <span class="idx">— 13 / 20</span></div>
+      <h2 class="title reveal reveal-d1">Metal–organic frameworks: coordination chemistry at database scale</h2>
+      <p class="dek reveal reveal-d2">MOFs are coordination polymers — and their sheer numbers make them a natural ML target.</p>
+      <div class="grid-2 reveal reveal-d3" style="margin-top:8px">
+        <div class="body-text">
+          <p>Screening the <strong>CoRE-MOF</strong> database (computation-ready structures derived from the CSD) against grand-canonical Monte Carlo simulations, researchers train ML models — usually random forests or gradient boosting — on structural descriptors (pore size, void fraction, open metal-site identity) to predict gas uptake across tens of thousands of candidates at once.</p>
+          <p>In one 2024 study, screening ~11,600 CoRE-MOF structures for hydrogen storage surfaced 69 candidates exceeding 1.00 wt% work capacity — with the top performer, <b>ZITRUP</b>, more than doubling the benchmark MOF-5. A separate 2025 study screening 2,116 MOFs for ozone capture found only 14.6% showed meaningful uptake at all, with the best performers built around heavy open metal sites (Mn, Mo, U, Cd) — exactly the kind of coordination-chemistry insight that makes the ML model trustworthy rather than a black box.</p>
+        </div>
+        <div class="visual-frame">
+          <div data-viz="bars" data-opts='{"data":[{"label":"MOF-5 (benchmark)","value":2.0,"max":5,"unit":" wt% H2","color":"#5c6a8c"},{"label":"WANHOL","value":2.19,"max":5,"unit":" wt% H2","color":"#2aa9c2"},{"label":"OQFAJ01","value":3.16,"max":5,"unit":" wt% H2","color":"#2aa9c2"},{"label":"ZITRUP","value":4.48,"max":5,"unit":" wt% H2","color":"#3fc4de"}]}'></div>
+          <div class="cap">Deliverable H2 capacity at 298.5 K, ML-flagged CoRE-MOF candidates vs. the MOF-5 benchmark.</div>
+        </div>
+      </div>
+      <div class="source-tag reveal">ACS Appl. Mater. Interfaces 2024, 16, 36444–36452; J. Chem. Inf. Model. 2025 (ozone capture); Nandy, Duan &amp; Kulik, <i>JACS</i> 2021, 143, 17535–17547 (ML for MOF stability).</div>
+    </div>
+  </section>
+
+  <!-- 14 — ML POTENTIALS -->
+  <section class="slide" id="s14" data-title="ML interatomic potentials" style="--accent:var(--c4); --accent-soft:var(--c4-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act IV &middot; Materials <span class="idx">— 14 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Machine-learned potentials: a fast stand-in for DFT itself</h2>
+        <p class="dek reveal reveal-d2">Sometimes the ML model doesn't predict a property — it replaces the calculation.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>Neural-network interatomic potentials are trained directly on DFT energies and forces to reproduce the potential energy surface, then run molecular dynamics or geometry optimizations orders of magnitude faster than DFT itself.</p>
+          <p>A concrete coordination-chemistry example: a 2024 machine-learned potential for MOFs enabled <strong>high-throughput phonon calculations</strong> (vibrational and thermal properties) across large structure databases — a task that is normally far too expensive to run with DFT phonon methods one structure at a time.</p>
+        </div>
+        <div class="source-tag reveal">arXiv:2412.02877, "Machine Learned Potential for High-Throughput Phonon Calculations of Metal-Organic Frameworks."</div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="bars" data-opts='{"data":[{"label":"DFT phonon calc, 1 MOF","value":10,"max":10,"unit":" (baseline cost)","color":"#5c6a8c"},{"label":"ML potential, 1 MOF","value":0.6,"max":10,"unit":" (orders of magnitude faster)","color":"#2aa9c2"}]}'></div>
+          <div class="cap">Illustrative, not exact figures from the paper — the point is the scale of the speed-up, which is what makes database-wide screening possible at all.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 — THE PIPELINE -->
+  <section class="slide" id="s15" data-title="The full pipeline" style="--accent:var(--c5); --accent-soft:var(--c5-soft)">
+    <div class="slide-inner">
+      <div class="eyebrow reveal"><span class="swatch"></span> Act V &middot; Practice <span class="idx">— 15 / 20</span></div>
+      <h2 class="title reveal reveal-d1">Putting it together: what an AI-assisted discovery pipeline actually looks like</h2>
+      <p class="dek reveal reveal-d2">Every case study in this talk is one stage of the same loop.</p>
+      <div class="visual-frame reveal reveal-d2" style="margin-top:10px">
+        <div data-viz="pipeline" data-opts='{"color":"#c2632e","steps":["Define design space: metal, ligands, geometry","Generate structures (molSimplify / generative model)","ML surrogate pre-screens properties","DFT validates top candidates","Synthesis & characterization confirm the winners"]}'></div>
+        <div class="cap">Each arrow is a place a chemist checks the work — the loop closes when new experimental data retrains the surrogate (active learning).</div>
+      </div>
+      <div class="body-text reveal reveal-d3" style="margin-top:24px; max-width:70ch">
+        <p>Notice what the machine learning step is <em>not</em> doing: it never replaces DFT or the bench. It replaces exhaustive, brute-force screening with a ranked shortlist — the chemist still designs the space, chooses the objective, and confirms the result.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 — LLMs FOR LITERATURE -->
+  <section class="slide" id="s16" data-title="LLMs for literature mining" style="--accent:var(--c5); --accent-soft:var(--c5-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act V &middot; Practice <span class="idx">— 16 / 20</span></div>
+        <h2 class="title reveal reveal-d1">The newest layer: large language models reading the literature</h2>
+        <p class="dek reveal reveal-d2">Decades of coordination chemistry data live in PDF tables that never made it into a database.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>A 2024 study used a large language model to <strong>collect and structure metal–organic framework property data</strong> directly from published text and tables — automating a step that historically meant a graduate student manually re-typing numbers out of old papers.</p>
+          <p>This matters for coordination chemistry specifically because so much legacy data (older CSD entries, pre-digital theses, regional journals) is locked in prose and figures rather than structured files.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-label">Classroom caution</span>
+          <p>LLM-extracted numbers are a first draft, not ground truth — every extracted value still needs to be checked against the original table, exactly like you would check a student's transcription.</p>
+        </div>
+        <div class="source-tag reveal">arXiv:2404.13053, "Harnessing Large Language Model to collect and analyze Metal-organic framework property dataset."</div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="pipeline" data-opts='{"color":"#c2632e","steps":["Legacy paper / PDF table","LLM extracts values","Structured dataset","Chemist verifies against source"]}'></div>
+          <div class="cap">Literature mining is a data-generation step, feeding the same pipeline shown in section 15.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 — HANDS ON -->
+  <section class="slide" id="s17" data-title="Try it this week" style="--accent:var(--c5); --accent-soft:var(--c5-soft)">
+    <div class="slide-inner">
+      <div class="eyebrow reveal"><span class="swatch"></span> Act V &middot; Practice <span class="idx">— 17 / 20</span></div>
+      <h2 class="title reveal reveal-d1">What your students can actually run, this week, for free</h2>
+      <p class="dek reveal reveal-d2">Every tool named in this talk is either free, open-source, or has a no-install browser demo.</p>
+      <div class="grid-2 reveal reveal-d2">
+        <div class="card">
+          <span class="card-label">No install</span>
+          <p><b>molSimplify Lite</b> (molsimplify.mit.edu) — build a transition metal complex from a metal and ligand set in the browser and see the built-in ANN's bond-length and spin prediction immediately.</p>
+        </div>
+        <div class="card">
+          <span class="card-label">One install</span>
+          <p><b>molSimplify</b> (<code>pip install molsimplify</code> or <code>github.com/hjkgrp/molSimplify</code>) — the full toolkit, for a lab exercise that builds a small library of complexes.</p>
+        </div>
+        <div class="card">
+          <span class="card-label">Descriptors</span>
+          <p><b>RDKit</b> (free, Python) — compute logP, fingerprints, and simple ligand descriptors, the same building blocks used in the generative-design paper in Act III.</p>
+        </div>
+        <div class="card">
+          <span class="card-label">Real crystal data</span>
+          <p><b>CSD / ConQuest</b> — most chemistry departments already hold a CCDC academic license; have students pull real Fe(II) SCO structures and compare to the published SCO-95 set.</p>
+        </div>
+      </div>
+      <div class="body-text reveal reveal-d3" style="margin-top:22px; max-width:72ch">
+        <p><strong>Suggested exercise:</strong> pick one metal and three ligands, build the possible complexes in molSimplify Lite, record its predicted spin state and bond lengths, then have students argue — using crystal field theory, not the model — whether they agree.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 — LIMITATIONS -->
+  <section class="slide" id="s18" data-title="Limitations" style="--accent:var(--c6); --accent-soft:var(--c6-soft)">
+    <div class="slide-inner grid-2 reverse">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act VI &middot; Reflection <span class="idx">— 18 / 20</span></div>
+        <h2 class="title reveal reveal-d1">Reading an ML-in-chemistry paper the way you'd review a lab report</h2>
+        <p class="dek reveal reveal-d2">The same critical instincts you teach for a synthesis paper apply here.</p>
+        <ul class="check-list reveal reveal-d3">
+          <li><strong>Data scarcity.</strong> Open-shell 3d/4d/5d complexes have far less high-quality data than closed-shell organic molecules — small training sets mean models generalize less reliably.</li>
+          <li><strong>Inherited functional bias.</strong> A model trained on B3LYP data will reproduce B3LYP's known errors on spin splitting, not correct them — "garbage in, garbage out" applies to DFT choices too.</li>
+          <li><strong>Honest, moderate results are normal.</strong> The SCO-95 study (section 7) reports only moderate correlation for T<sub>1/2</sub> — a sign of a trustworthy paper, not a failed one.</li>
+          <li><strong>Extrapolation risk.</strong> A model trained on first-row octahedral complexes should not be trusted on a fourth-coordinate, third-row system without new data.</li>
+        </ul>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="bars" data-opts='{"data":[{"label":"Organic / QM9-scale datasets","value":9,"max":10,"unit":" — data-rich","color":"#5c6a8c"},{"label":"Open-shell TMC datasets","value":3,"max":10,"unit":" — comparatively data-poor","color":"#c2568f"}]}'></div>
+          <div class="cap">Qualitative, but the gap is real and is the single biggest reason TMC-ML lags organic-ML by years.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 — ETHICS / JUDGMENT -->
+  <section class="slide" id="s19" data-title="Judgment & reproducibility" style="--accent:var(--c6); --accent-soft:var(--c6-soft)">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="eyebrow reveal"><span class="swatch"></span> Act VI &middot; Reflection <span class="idx">— 19 / 20</span></div>
+        <h2 class="title reveal reveal-d1">The model proposes. The chemist still disposes.</h2>
+        <p class="dek reveal reveal-d2">Nothing in this talk changes what counts as evidence in inorganic chemistry.</p>
+        <div class="body-text reveal reveal-d3">
+          <p>Every paper cited here published its code or its dataset — molSimplify is fully open source, tmQMg-L and SCO-95 are public datasets. That openness is what let this talk cite real numbers instead of vague claims, and it's the standard worth holding any AI-in-chemistry paper to.</p>
+          <p>A generative model's proposed ligand, or an ML classifier's predicted spin state, is a <strong>hypothesis</strong> — exactly like a mechanism drawn on a whiteboard. It earns the right to be called a result only after DFT and, ultimately, synthesis and characterization confirm it.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-label">A rule of thumb for the lab group</span>
+          <p>If you can't find the training data, the code, or a validation against known chemistry, treat the AI output the way you'd treat an uncited claim in a manuscript.</p>
+        </div>
+      </div>
+      <div class="visual-col reveal reveal-d2">
+        <div class="visual-frame">
+          <div data-viz="pipeline" data-opts='{"color":"#c2568f","steps":["ML hypothesis","DFT check","Chemist judgment","Experimental proof"]}'></div>
+          <div class="cap">Four gates, every time — none of them optional.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 — SUMMARY / REFERENCES -->
+  <section class="slide closing" id="s20" data-title="Summary & references" style="--accent:var(--c6); --accent-soft:var(--c6-soft)">
+    <div class="slide-inner">
+      <div class="eyebrow reveal"><span class="swatch"></span> Act VI &middot; Reflection <span class="idx">— 20 / 20</span></div>
+      <h2 class="thanks reveal reveal-d1">Coordination chemistry, now with a faster first draft.</h2>
+      <div class="grid-2 reveal reveal-d2" style="margin-top:28px; align-items:start;">
+        <ul class="check-list">
+          <li>Machine learning doesn't replace crystal field theory or DFT — it triages a combinatorial space too large for either alone.</li>
+          <li>Graph-based descriptors (RACs) are the standard translation from "a complex" to "a number a model can use."</li>
+          <li>Spin state and spin-crossover temperature are the field's flagship — and most honestly difficult — ML targets.</li>
+          <li>Generative models can now propose new ligands, not just rank existing ones.</li>
+          <li>MOF screening shows what happens when this approach runs at database scale: tens of thousands of candidates, ranked in hours.</li>
+          <li>Every result here still ends at the same place your course already ends: DFT, then the bench.</li>
+        </ul>
+        <div class="body-text">
+          <p>This module is built to be forked. Everything is static HTML/CSS/JS — copy the repo, swap in your own case studies or your own group's data, and republish on GitHub Pages in minutes.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:48px; font-size:1.1rem; color:var(--ink-dim); font-family:var(--sans); font-weight:600;" class="reveal">References cited in this module</h3>
+      <div class="ref-grid reveal">
+        <div class="ref"><b>Computational discovery of TM complexes: high-throughput to ML</b>Nandy, Duan, Taylor, Liu, Steeves &amp; Kulik, <i>Chem. Rev.</i> 2021, 121, 9927–10000.</div>
+        <div class="ref"><b>ANN prediction of spin-splitting energy (MCDL-25)</b><a href="https://pubs.acs.org/doi/10.1021/acs.jpclett.8b00170" target="_blank" rel="noopener">Janet, Chan &amp; Kulik, J. Phys. Chem. Lett. 2018, 9, 1064–1071</a></div>
+        <div class="ref"><b>ML prediction of Fe(II) spin-crossover T1/2 (SCO-95)</b><a href="https://pubs.acs.org/doi/abs/10.1021/acs.jpca.3c07104" target="_blank" rel="noopener">Kilic, Terrones, Duan &amp; Kulik, J. Phys. Chem. A 2024, 128, 204–216</a></div>
+        <div class="ref"><b>Automated ground-state spin prediction</b><a href="https://pubs.rsc.org/en/content/articlehtml/2024/dd/d4dd00093e" target="_blank" rel="noopener">Cho, Laplaza, Vela &amp; Corminboeuf, Digital Discovery 2024, 3, 1638–1647</a></div>
+        <div class="ref"><b>molSimplify toolkit</b><a href="https://github.com/hjkgrp/molSimplify" target="_blank" rel="noopener">github.com/hjkgrp/molSimplify</a> &middot; <a href="https://molsimplify.mit.edu" target="_blank" rel="noopener">molsimplify.mit.edu</a></div>
+        <div class="ref"><b>Neural-network-driven global optimization over millions of TMCs</b>Janet, Ramesh, Duan &amp; Kulik, ACS Cent. Sci. 2020, 6, 513–524.</div>
+        <div class="ref"><b>Deep generative model for inverse ligand design</b><a href="https://pubs.acs.org/doi/10.1021/jacsau.5c00242" target="_blank" rel="noopener">JACS Au 2025</a></div>
+        <div class="ref"><b>AI approaches to homogeneous catalysis</b><a href="https://pubs.acs.org/doi/10.1021/acscatal.5c01202" target="_blank" rel="noopener">ACS Catal. 2025 (review)</a></div>
+        <div class="ref"><b>ML-guided MOF screening for H2 storage</b><a href="https://pubs.acs.org/doi/10.1021/acsami.4c06416" target="_blank" rel="noopener">ACS Appl. Mater. Interfaces 2024, 16, 36444–36452</a></div>
+        <div class="ref"><b>ML-guided MOF screening for ozone capture</b><a href="https://pubs.acs.org/doi/10.1021/acs.jcim.5c02152" target="_blank" rel="noopener">J. Chem. Inf. Model. 2025</a></div>
+        <div class="ref"><b>ML &amp; data mining for stable MOF engineering</b>Nandy, Duan &amp; Kulik, JACS 2021, 143, 17535–17547.</div>
+        <div class="ref"><b>ML potential for high-throughput MOF phonon calculations</b><a href="https://arxiv.org/pdf/2412.02877" target="_blank" rel="noopener">arXiv:2412.02877</a></div>
+        <div class="ref"><b>LLM-curated MOF property dataset</b><a href="https://arxiv.org/pdf/2404.13053" target="_blank" rel="noopener">arXiv:2404.13053</a></div>
+        <div class="ref"><b>CoRE-MOF database</b>Chung et al., Chem. Mater. 2014, 26, 6185; J. Chem. Eng. Data 2019, 64, 5985.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/visuals.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
